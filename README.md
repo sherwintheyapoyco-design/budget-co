@@ -14,7 +14,7 @@ Open **https://sherwintheyapoyco-design.github.io/budget-co/** on your iPhone in
 
 | Phase | Status |
 |---|---|
-| 1. Foundation: app shell, five tabs, design, English/Filipino/Taglish, money package, automatic tests and web publishing | In progress |
+| 1. Foundation: app shell, five tabs, design, English/Filipino/Taglish, money package, automatic tests and web publishing | First part live; sign-in and the encrypted database next |
 | 2. Money basics: accounts, transactions, the ledger | Next |
 | 3. Budgets and Safe to Spend | |
 | 4. Coach and goals | |
