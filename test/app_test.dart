@@ -76,7 +76,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(prefs.getString('settings.coach'), 'serious');
 
-    await tester.scrollUntilVisible(find.text('Start over'), 200);
+    await tester.ensureVisible(find.text('Start over'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Start over'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Burahin at start over'));
