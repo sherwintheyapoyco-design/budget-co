@@ -118,7 +118,7 @@ class TopTabs extends StatelessWidget {
           for (final t in labels) _measure(t, scaler) + _hPad * 2,
         ];
         final sum = natural.fold<double>(0, (a, b) => a + b);
-        final room = c.maxWidth - _pad * 2;
+        final room = c.maxWidth - _pad * 2 - 2;
         final extra = room > sum ? (room - sum) / labels.length : 0.0;
         final widths = [for (final w in natural) w + extra];
         final lefts = <double>[];
@@ -131,7 +131,7 @@ class TopTabs extends StatelessWidget {
         final slide = Duration(milliseconds: reduce ? 0 : 320);
 
         final bar = Container(
-          width: x + _pad * 2,
+          width: x + _pad * 2 + 2, // + the 1px edge on each side
           height: _height,
           padding: const EdgeInsets.all(_pad),
           decoration: BoxDecoration(
