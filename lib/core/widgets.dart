@@ -84,15 +84,16 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// A tab's scrolling body with the app's side margins.
+/// A tab's scrolling body with the app's side margins. Tabs are short, so
+/// everything is built at once (also lets tests find any part of a tab).
 class TabBody extends StatelessWidget {
   const TabBody({super.key, required this.children});
 
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => ListView(
+  Widget build(BuildContext context) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-        children: children,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
       );
 }
