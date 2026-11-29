@@ -43,6 +43,9 @@ const tabular = [FontFeature.tabularFigures()];
 
 const appFont = 'Inter';
 
+/// The name's typeface (Outfit Bold), for the wordmark and initials only.
+const wordmarkFont = 'Outfit';
+
 ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: BC.navy,

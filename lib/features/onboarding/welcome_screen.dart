@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/pitaka.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../coach/coach_sheet.dart';
 
@@ -36,7 +37,7 @@ class WelcomeScreen extends ConsumerWidget {
                 const SizedBox(height: 24),
                 Text(l.languageTitle, style: t.titleMedium!.copyWith(fontSize: 15)),
                 const SizedBox(height: 10),
-                _Segmented(
+                PillSegmented(
                   labels: [for (final lang in AppLanguage.values) lang.label],
                   selected: AppLanguage.values.indexOf(s.language),
                   onTap: (i) => c.setLanguage(AppLanguage.values[i]),
@@ -86,48 +87,6 @@ class WelcomeScreen extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _Segmented extends StatelessWidget {
-  const _Segmented({required this.labels, required this.selected, required this.onTap});
-
-  final List<String> labels;
-  final int selected;
-  final ValueChanged<int> onTap;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: BC.track, borderRadius: BorderRadius.circular(99)),
-        child: Row(children: [
-          for (var i = 0; i < labels.length; i++)
-            Expanded(
-              child: Semantics(
-                selected: i == selected,
-                button: true,
-                child: InkWell(
-                  onTap: () => onTap(i),
-                  borderRadius: BorderRadius.circular(99),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: i == selected ? BC.navy : Colors.transparent, borderRadius: BorderRadius.circular(99)),
-                    child: Text(
-                      labels[i],
-                      style: TextStyle(
-                        fontFamily: appFont,
-                        fontSize: 14,
-                        fontWeight: i == selected ? FontWeight.w700 : FontWeight.w500,
-                        color: i == selected ? Colors.white : BC.ink2,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ]),
-      );
 }
 
 class _CoachOption extends StatelessWidget {

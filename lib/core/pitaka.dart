@@ -163,7 +163,7 @@ class Wordmark extends StatelessWidget {
           TextSpan(text: 'Budget'),
           TextSpan(text: 'Co', style: TextStyle(color: BC.green)),
         ]),
-        style: TextStyle(fontFamily: 'Outfit', fontSize: size, fontWeight: FontWeight.w700, letterSpacing: -size * 0.03, color: BC.navy, height: 1.1),
+        style: TextStyle(fontFamily: wordmarkFont, fontSize: size, fontWeight: FontWeight.w700, letterSpacing: -size * 0.03, color: BC.navy, height: 1.1),
       );
 }
 

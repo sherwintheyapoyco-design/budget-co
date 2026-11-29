@@ -8,14 +8,41 @@ import '../coach/coach_sheet.dart';
 
 /// The app frame: logo and Money Coach at the top, then the five tabs as a pill bar.
 /// Nothing is pinned to the bottom of the screen.
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> with SingleTickerProviderStateMixin {
+  // A short fade-and-settle each time the tab changes, so the switch is felt.
+  late final _enter = AnimationController(vsync: this, duration: const Duration(milliseconds: 260), value: 1);
+  late final _fade = CurvedAnimation(parent: _enter, curve: Curves.easeOut);
+  late final _slide = Tween(begin: const Offset(0, 0.012), end: Offset.zero)
+      .animate(CurvedAnimation(parent: _enter, curve: Curves.easeOutCubic));
+
+  @override
+  void didUpdateWidget(AppShell old) {
+    super.didUpdateWidget(old);
+    if (old.shell.currentIndex != widget.shell.currentIndex) {
+      final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (!reduce) _enter.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _enter.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final shell = widget.shell;
     final labels = [l.tabHome, l.tabTransactions, l.tabBudget, l.tabAbono, l.tabMe];
     return Scaffold(
       body: SafeArea(
@@ -35,67 +62,124 @@ class AppShell extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-            child: _TopTabs(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: TopTabs(
               labels: labels,
               current: shell.currentIndex,
               onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
             ),
           ),
-          Expanded(child: shell),
+          Expanded(
+            child: FadeTransition(
+              opacity: _fade,
+              child: SlideTransition(position: _slide, child: shell),
+            ),
+          ),
         ]),
       ),
     );
   }
 }
 
-class _TopTabs extends StatelessWidget {
-  const _TopTabs({required this.labels, required this.current, required this.onTap});
+/// The five tabs: a white bar with a hairline edge, and a navy pill that slides
+/// to the tab you pick. Each tab is as wide as its word; spare room is shared out,
+/// and if the words need more room than the screen has, the bar scales down a little.
+class TopTabs extends StatelessWidget {
+  const TopTabs({super.key, required this.labels, required this.current, required this.onTap});
 
   final List<String> labels;
   final int current;
   final ValueChanged<int> onTap;
 
+  static const _pad = 4.0;
+  static const _hPad = 13.0;
+  static const _height = 46.0;
+
+  TextStyle _style(bool on) => TextStyle(
+        fontFamily: appFont,
+        fontSize: 13.5,
+        height: 1.2,
+        letterSpacing: -0.1,
+        fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+        color: on ? Colors.white : BC.ink2,
+      );
+
+  double _measure(String text, TextScaler scaler) {
+    final p = TextPainter(text: TextSpan(text: text, style: _style(true)), textDirection: TextDirection.ltr, textScaler: scaler)..layout();
+    final w = p.width;
+    p.dispose();
+    return w;
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
-        // At least as wide as the screen (tabs spread out); if longer words need more room,
-        // the whole bar scales down a little instead of cutting a tab off.
-        final row = Container(
-          constraints: BoxConstraints(minWidth: c.maxWidth),
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(color: BC.track, borderRadius: BorderRadius.circular(99)),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+        final scaler = MediaQuery.textScalerOf(context);
+        final natural = [
+          for (final t in labels) _measure(t, scaler) + _hPad * 2,
+        ];
+        final sum = natural.fold<double>(0, (a, b) => a + b);
+        final room = c.maxWidth - _pad * 2;
+        final extra = room > sum ? (room - sum) / labels.length : 0.0;
+        final widths = [for (final w in natural) w + extra];
+        final lefts = <double>[];
+        var x = 0.0;
+        for (final w in widths) {
+          lefts.add(x);
+          x += w;
+        }
+        final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+        final slide = Duration(milliseconds: reduce ? 0 : 320);
+
+        final bar = Container(
+          width: x + _pad * 2,
+          height: _height,
+          padding: const EdgeInsets.all(_pad),
+          decoration: BoxDecoration(
+            color: BC.card,
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: BC.line),
+            boxShadow: const [BoxShadow(color: Color(0x140B2D6B), blurRadius: 14, offset: Offset(0, 4))],
+          ),
+          child: Stack(children: [
+            AnimatedPositioned(
+              duration: slide,
+              curve: Curves.easeOutCubic,
+              left: lefts[current],
+              width: widths[current],
+              top: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: BC.navy,
+                  borderRadius: BorderRadius.circular(99),
+                  boxShadow: const [BoxShadow(color: Color(0x400B2D6B), blurRadius: 10, offset: Offset(0, 3))],
+                ),
+              ),
+            ),
+            Row(children: [
               for (var i = 0; i < labels.length; i++)
-                Semantics(
-                  button: true,
-                  selected: i == current,
-                  child: InkWell(
-                    onTap: () => onTap(i),
-                    borderRadius: BorderRadius.circular(99),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      padding: EdgeInsets.symmetric(horizontal: i == current ? 12 : 8, vertical: 9),
-                      decoration: BoxDecoration(
-                        color: i == current ? BC.navy : Colors.transparent,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                      child: Text(
-                        labels[i],
-                        style: TextStyle(
-                          fontFamily: appFont,
-                          fontSize: 13,
-                          fontWeight: i == current ? FontWeight.w700 : FontWeight.w500,
-                          color: i == current ? Colors.white : BC.ink2,
+                SizedBox(
+                  width: widths[i],
+                  child: Semantics(
+                    button: true,
+                    selected: i == current,
+                    child: InkWell(
+                      onTap: () => onTap(i),
+                      borderRadius: BorderRadius.circular(99),
+                      child: Center(
+                        child: AnimatedDefaultTextStyle(
+                          duration: slide,
+                          curve: Curves.easeOut,
+                          style: _style(i == current),
+                          child: Text(labels[i], maxLines: 1, softWrap: false),
                         ),
                       ),
                     ),
                   ),
                 ),
-            ],
-          ),
+            ]),
+          ]),
         );
-        return FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.center, child: row);
+        return Center(child: FittedBox(fit: BoxFit.scaleDown, child: bar));
       });
 }

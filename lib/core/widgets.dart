@@ -97,3 +97,73 @@ class TabBody extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
       );
 }
+
+/// A choice of a few options on one line (language, coach style). The navy pill
+/// slides to the picked option, so the change is visible.
+class PillSegmented extends StatelessWidget {
+  const PillSegmented({super.key, required this.labels, required this.selected, required this.onTap, this.height = 44});
+
+  final List<String> labels;
+  final int selected;
+  final ValueChanged<int> onTap;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = labels.length;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final d = Duration(milliseconds: reduce ? 0 : 260);
+    return Container(
+      height: height,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: BC.track, borderRadius: BorderRadius.circular(99)),
+      child: Stack(children: [
+        AnimatedAlign(
+          duration: d,
+          curve: Curves.easeOutCubic,
+          alignment: Alignment(n == 1 ? 0 : -1 + 2 * selected / (n - 1), 0),
+          child: FractionallySizedBox(
+            widthFactor: 1 / n,
+            heightFactor: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: BC.navy,
+                borderRadius: BorderRadius.circular(99),
+                boxShadow: const [BoxShadow(color: Color(0x330B2D6B), blurRadius: 8, offset: Offset(0, 2))],
+              ),
+            ),
+          ),
+        ),
+        Row(children: [
+          for (var i = 0; i < n; i++)
+            Expanded(
+              child: Semantics(
+                selected: i == selected,
+                button: true,
+                child: InkWell(
+                  onTap: () => onTap(i),
+                  borderRadius: BorderRadius.circular(99),
+                  child: Center(
+                    child: AnimatedDefaultTextStyle(
+                      duration: d,
+                      style: TextStyle(
+                        fontFamily: appFont,
+                        fontSize: 14,
+                        fontWeight: i == selected ? FontWeight.w700 : FontWeight.w500,
+                        color: i == selected ? Colors.white : BC.ink2,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(labels[i], maxLines: 1)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      ]),
+    );
+  }
+}
+
