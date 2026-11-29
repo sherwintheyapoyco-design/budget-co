@@ -147,7 +147,7 @@ void main() {
     expect(prefs.getString('settings.language'), 'taglish', reason: 'signing out keeps the phone as it was');
   });
 
-  testWidgets('a second phone signs in from the welcome screen and takes the account\\'s choices', (tester) async {
+  testWidgets("a second phone signs in from the welcome screen and takes the account's choices", (tester) async {
     final fake = FakeAccountService()
       ..profile = const RemoteProfile(language: 'fil', coachStyle: 'barkada', version: 4);
     final prefs = await _startApp(tester, const {}, fake);
