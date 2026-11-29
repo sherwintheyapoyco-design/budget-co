@@ -8,6 +8,10 @@ build/
 .flutter-plugins-dependencies
 pubspec_overrides.yaml
 lib/l10n/gen/
+*.g.dart
+# Downloaded by CI to match the drift and sqlite3 versions in pubspec.lock
+web/sqlite3.wasm
+web/drift_worker.js
 coverage/
 
 # IDE and OS

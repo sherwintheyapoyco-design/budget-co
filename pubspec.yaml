@@ -17,6 +17,9 @@ dependencies:
   shared_preferences: ^2.3.3
   # 2.15.x is the newest line that runs on our pinned Flutter 3.29 (2.16+ needs 3.35).
   supabase_flutter: ^2.15.4
+  # The on-phone database (SQLite; WebAssembly in the browser).
+  drift: ^2.20.0
+  drift_flutter: ^0.2.0
   ledger_core:
     path: packages/ledger_core
 
@@ -24,6 +27,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  # Writes the database code (lib/core/local_db.g.dart) in CI.
+  drift_dev: ^2.20.0
+  build_runner: ^2.4.0
 
 flutter:
   uses-material-design: true

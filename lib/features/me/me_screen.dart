@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/account.dart';
+import '../../core/local_db.dart';
 
 import '../../core/settings.dart';
 import '../../core/theme.dart';
@@ -58,6 +59,16 @@ class MeScreen extends ConsumerWidget {
             Text(l.versionLabel(appBuild == 'dev' ? appVersion : '$appVersion ($appBuild)'), style: t.titleMedium!.copyWith(fontFeatures: tabular)),
             const SizedBox(height: 6),
             Text(l.dataOnPhone, style: t.bodyMedium),
+            const SizedBox(height: 4),
+            Text(
+              ref.watch(deviceStorageProvider).when(
+                    data: (_) => l.storageReady,
+                    loading: () => l.storageChecking,
+                    error: (_, __) => l.storageFailed,
+                  ),
+              key: const Key('storage'),
+              style: t.bodyMedium,
+            ),
             const SizedBox(height: 4),
             Text(l.privacyPromise, style: t.bodyMedium),
             const SizedBox(height: 16),

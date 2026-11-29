@@ -84,5 +84,8 @@
   "signOut": "Sign out",
   "signOutNote": "Pag nag-sign out ka, maiiwan pa rin lahat sa phone na 'to.",
   "notSignedIn": "Naka-Try muna ka: sa phone mo lang lahat. I-save sa account para safe at magamit mo sa ibang phone.",
-  "back": "Back"
+  "back": "Back",
+  "storageChecking": "On-phone storage: binubuksan pa…",
+  "storageReady": "On-phone storage: ready na",
+  "storageFailed": "Hindi nag-open ang on-phone storage sa browser na 'to. Naka-save pa rin ang settings mo."
 }

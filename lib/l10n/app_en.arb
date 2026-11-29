@@ -359,5 +359,17 @@
   "back": "Back",
   "@back": {
     "description": "Back button label"
+  },
+  "storageChecking": "On-phone storage: opening…",
+  "@storageChecking": {
+    "description": "Me, while the phone's database opens"
+  },
+  "storageReady": "On-phone storage: ready",
+  "@storageReady": {
+    "description": "Me, once the phone's database opened and answered"
+  },
+  "storageFailed": "On-phone storage didn't open in this browser. Your settings are still kept.",
+  "@storageFailed": {
+    "description": "Me, if the phone's database could not open"
   }
 }

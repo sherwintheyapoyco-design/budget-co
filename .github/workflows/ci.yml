@@ -57,6 +57,18 @@ jobs:
           flutter pub get
           flutter gen-l10n
 
+      - name: On-phone database code and web files
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          # The browser runs SQLite as WebAssembly: fetch the files that match pubspec.lock.
+          v() { awk -v p="$1:" '$1==p{f=1} f && $1=="version:"{gsub(/"/,"",$2); print $2; exit}' pubspec.lock; }
+          echo "drift $(v drift), sqlite3 $(v sqlite3)"
+          curl -fsSL -o web/drift_worker.js "https://github.com/simolus3/drift/releases/download/drift-$(v drift)/drift_worker.js"
+          curl -fsSL -o web/sqlite3.wasm "https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-$(v sqlite3)/sqlite3.wasm"
+          ls -l web/drift_worker.js web/sqlite3.wasm
+          # Tests use the real SQLite library on the runner.
+          sudo apt-get install -y -qq libsqlite3-dev >/dev/null
+
       - name: Check the code
         run: flutter analyze --no-fatal-infos
 

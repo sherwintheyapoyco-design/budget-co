@@ -20,9 +20,10 @@ const cases = [
   ['09-me-fil', { 'settings.onboarded': true, 'settings.language': 'fil', 'settings.coach': 'barkada' }, '#/me'],
   ['10-sign-in-en', { 'settings.onboarded': true }, '#/sign-in'],
   ['11-sign-in-taglish', { 'settings.language': 'taglish' }, '#/sign-in'],
+  ['12-me-bottom', { 'settings.onboarded': true }, '#/me', 3000],
 ];
 const errors = [];
-for (const [name, prefs, hash] of cases) {
+for (const [name, prefs, hash, scroll] of cases) {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
   await ctx.addInitScript((p) => {
     localStorage.clear();
@@ -33,6 +34,11 @@ for (const [name, prefs, hash] of cases) {
   await page.goto(base + hash);
   await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 60000 });
   await page.waitForTimeout(1500);
+  if (scroll) {
+    await page.mouse.move(195, 500);
+    await page.mouse.wheel(0, scroll);
+    await page.waitForTimeout(800);
+  }
   await page.screenshot({ path: `${out}/${name}.png` });
   await ctx.close();
 }

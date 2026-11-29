@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'account.dart';
+import 'local_db.dart';
 
 /// The phone's small key-value store. Set in main() (and in tests).
 final sharedPrefsProvider = Provider<SharedPreferences>(
@@ -142,6 +143,12 @@ class SettingsController extends Notifier<AppSettings> {
         // Offline: the phone still forgets everything below.
       }
     }
+    try {
+      await ref.read(localDbProvider).wipe();
+    } catch (_) {
+      // Storage that never opened has nothing to delete.
+    }
+    ref.invalidate(deviceStorageProvider);
     await _prefs.clear();
     state = const AppSettings();
   }

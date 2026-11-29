@@ -84,5 +84,8 @@
   "signOut": "Mag-sign out",
   "signOutNote": "Kapag nag-sign out ka, maiiwan pa rin ang lahat sa teleponong ito.",
   "notSignedIn": "Naka-Try muna ka: nasa teleponong ito lang ang lahat. I-save sa isang account para ligtas ito at magamit sa ibang telepono.",
-  "back": "Bumalik"
+  "back": "Bumalik",
+  "storageChecking": "Imbakan sa telepono: binubuksan…",
+  "storageReady": "Imbakan sa telepono: handa na",
+  "storageFailed": "Hindi nabuksan ang imbakan sa telepono sa browser na ito. Naka-save pa rin ang settings mo."
 }

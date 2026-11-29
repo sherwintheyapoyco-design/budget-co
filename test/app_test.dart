@@ -1,6 +1,8 @@
 import 'package:budget_co/app.dart';
 import 'package:budget_co/core/account.dart';
+import 'package:budget_co/core/local_db.dart';
 import 'package:budget_co/core/settings.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,10 +19,13 @@ Future<SharedPreferences> _startApp(WidgetTester tester, [Map<String, Object> sa
   await tester.binding.setSurfaceSize(const Size(390, 844)); // an iPhone screen
   addTearDown(() => tester.binding.setSurfaceSize(null));
   addTearDown(accounts.dispose);
+  final db = LocalDb(NativeDatabase.memory());
+  addTearDown(db.close);
   await tester.pumpWidget(ProviderScope(
     overrides: [
       sharedPrefsProvider.overrideWithValue(prefs),
       accountServiceProvider.overrideWithValue(accounts),
+      localDbProvider.overrideWithValue(db),
     ],
     child: const BudgetCoApp(),
   ));
@@ -203,5 +208,13 @@ void main() {
     await _tap(tester, find.text('Delete and start over'));
     expect(accounts.current, isNull);
     expect(find.text('Language'), findsOneWidget);
+  });
+
+  testWidgets('Me shows that on-phone storage opened', (tester) async {
+    await _startApp(tester, {'settings.onboarded': true});
+    await _tap(tester, find.text('Me'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    expect(find.text('On-phone storage: ready'), findsOneWidget);
   });
 }
