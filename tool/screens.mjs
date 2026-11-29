@@ -18,6 +18,8 @@ const cases = [
   ['07-budget-taglish', { 'settings.onboarded': true, 'settings.language': 'taglish' }, '#/budget'],
   ['08-abono', { 'settings.onboarded': true }, '#/abono'],
   ['09-me-fil', { 'settings.onboarded': true, 'settings.language': 'fil', 'settings.coach': 'barkada' }, '#/me'],
+  ['10-sign-in-en', { 'settings.onboarded': true }, '#/sign-in'],
+  ['11-sign-in-taglish', { 'settings.language': 'taglish' }, '#/sign-in'],
 ];
 const errors = [];
 for (const [name, prefs, hash] of cases) {

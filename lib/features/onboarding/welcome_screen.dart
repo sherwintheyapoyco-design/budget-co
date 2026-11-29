@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/pitaka.dart';
 import '../../core/settings.dart';
@@ -70,6 +71,14 @@ class WelcomeScreen extends ConsumerWidget {
                 FilledButton(onPressed: c.finishOnboarding, child: Text(l.tryMuna)),
                 const SizedBox(height: 10),
                 Center(child: Text(l.tryMunaNote, style: t.bodySmall, textAlign: TextAlign.center)),
+                const SizedBox(height: 14),
+                Center(
+                  child: OutlinedButton(
+                    onPressed: () => context.push('/sign-in'),
+                    style: OutlinedButton.styleFrom(foregroundColor: BC.navy, side: const BorderSide(color: BC.navy)),
+                    child: Text(l.haveAccount),
+                  ),
+                ),
               ]),
             ),
           ),

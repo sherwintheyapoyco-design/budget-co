@@ -76,7 +76,7 @@
   "@tryMuna": {
     "description": "Button: start using the app without an account. Same in every language."
   },
-  "tryMunaNote": "No sign-up needed. Saving to an account comes in a later update.",
+  "tryMunaNote": "No sign-up needed. You can save to an account any time from Me.",
   "@tryMunaNote": {
     "description": "Note under the Try muna button"
   },
@@ -261,5 +261,103 @@
   "resetConfirm": "Delete and start over",
   "@resetConfirm": {
     "description": "Start over dialog button"
+  },
+  "signInTitle": "Save to an account",
+  "@signInTitle": {
+    "description": "Sign-in screen title and the Me button"
+  },
+  "signInBody": "Sign in with your email to keep your settings safe and use BudgetCo on another phone. We email you a code; there's no password.",
+  "@signInBody": {
+    "description": "Sign-in screen intro"
+  },
+  "emailLabel": "Email",
+  "@emailLabel": {
+    "description": "Email field label"
+  },
+  "sendCode": "Send code",
+  "@sendCode": {
+    "description": "Button that emails the sign-in code"
+  },
+  "codeSentTo": "We sent a code to {email}. It can take a minute to arrive.",
+  "@codeSentTo": {
+    "description": "After the code is sent",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code from the email",
+  "@codeLabel": {
+    "description": "Code field label"
+  },
+  "signInButton": "Sign in",
+  "@signInButton": {
+    "description": "Button that checks the code"
+  },
+  "useOtherEmail": "Use a different email",
+  "@useOtherEmail": {
+    "description": "Go back to the email step"
+  },
+  "sendNewCode": "Send a new code",
+  "@sendNewCode": {
+    "description": "Ask for another code"
+  },
+  "errEmail": "Check the email address.",
+  "@errEmail": {
+    "description": "Email looks wrong"
+  },
+  "errCode": "That code didn't work. Use the newest code from your email, or send a new one.",
+  "@errCode": {
+    "description": "Wrong or expired code"
+  },
+  "errTooMany": "Too many tries for now. Wait a few minutes, then send a new code.",
+  "@errTooMany": {
+    "description": "Rate limited"
+  },
+  "errOffline": "Couldn't reach BudgetCo. Check your internet and try again.",
+  "@errOffline": {
+    "description": "No connection"
+  },
+  "errUnknown": "Something went wrong on our side. Try again in a few minutes.",
+  "@errUnknown": {
+    "description": "Unexpected error"
+  },
+  "haveAccount": "I already have an account",
+  "@haveAccount": {
+    "description": "Welcome screen link to sign in"
+  },
+  "accountTitle": "Account",
+  "@accountTitle": {
+    "description": "Me section heading"
+  },
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "description": "Me account line",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSaved": "Your language and coach style are saved to your account. Your money records will be saved too once adding money arrives.",
+  "@accountSaved": {
+    "description": "What the account holds today"
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Sign out button"
+  },
+  "signOutNote": "Signing out keeps everything on this phone.",
+  "@signOutNote": {
+    "description": "Under the sign out button"
+  },
+  "notSignedIn": "You're using Try muna: everything stays on this phone. Save to an account to keep it safe and use it on another phone.",
+  "@notSignedIn": {
+    "description": "Me account panel when signed out"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Back button label"
   }
 }

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/account.dart';
 
 import '../../core/settings.dart';
 import '../../core/theme.dart';
@@ -23,6 +26,9 @@ class MeScreen extends ConsumerWidget {
     return Scaffold(
       body: TabBody(children: [
         EmptyState(icon: Icons.workspace_premium_outlined, title: l.journeyTitle, body: l.journeyBody, tag: l.comingLater),
+        const SizedBox(height: 20),
+        _Heading(l.accountTitle),
+        const _AccountPanel(),
         const SizedBox(height: 20),
         _Heading(l.settingsTitle),
         Panel(
@@ -87,6 +93,56 @@ class MeScreen extends ConsumerWidget {
       ),
     );
     if (yes == true) await ref.read(settingsProvider.notifier).startOver();
+  }
+}
+
+/// Signed out: Try muna, with a way to save to an account. Signed in: who, and sign out.
+class _AccountPanel extends ConsumerWidget {
+  const _AccountPanel();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    final account = ref.watch(accountProvider).valueOrNull;
+    if (account == null) {
+      return Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.notSignedIn, style: t.bodyMedium),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: () => context.push('/sign-in'),
+            icon: const Icon(Icons.mail_outline_rounded),
+            label: Text(l.signInTitle),
+          ),
+        ]),
+      );
+    }
+    return Panel(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.verified_user_outlined, color: BC.green, size: 20),
+          const SizedBox(width: 8),
+          Expanded(child: Text(l.signedInAs(account.email), style: t.titleMedium)),
+        ]),
+        const SizedBox(height: 8),
+        Text(l.accountSaved, style: t.bodyMedium),
+        const SizedBox(height: 14),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(foregroundColor: BC.navy, side: const BorderSide(color: BC.line)),
+          onPressed: () async {
+            try {
+              await ref.read(accountServiceProvider).signOut();
+            } on SignInError {
+              // Offline: the session is still cleared on this phone.
+            }
+          },
+          child: Text(l.signOut),
+        ),
+        const SizedBox(height: 6),
+        Text(l.signOutNote, style: t.bodySmall),
+      ]),
+    );
   }
 }
 

@@ -31,3 +31,5 @@ Owner: Sherwin (not a developer; tests on an iPhone through the web link, has no
 - No local Flutter in Claude's workspace: GitHub Actions (`.github/workflows/ci.yml`) is the compiler and test runner. Push, then read the run.
 - Flutter 3.29.3 (pinned in CI). Riverpod for state, go_router for the five tabs, gen-l10n for words.
 - Pushes to `main` publish the web app to GitHub Pages: https://sherwintheyapoyco-design.github.io/budget-co/
+- Database: Supabase project `budget-co` (ref `jysjpypqnzpoeusideud`, Postgres 17). Every change is a new file in `supabase/migrations`; CI's `database` job runs the RLS tests in `supabase/tests` on a local copy. Only after they pass, apply it to the real project with the Supabase connector and name the file after the version it reports.
+- Sign-in is email + one-time code (works inside the iPhone Home Screen app; a link would open Safari). App code talks to `AccountService`; tests use `test/fake_account.dart`.

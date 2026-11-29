@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'account.dart';
 
 /// The phone's small key-value store. Set in main() (and in tests).
 final sharedPrefsProvider = Provider<SharedPreferences>(
@@ -82,11 +86,45 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setLanguage(AppLanguage language) async {
     state = state.copyWith(language: language);
     await _prefs.setString(_kLanguage, language.code);
+    _pushToAccount();
   }
 
   Future<void> setCoach(CoachStyle coach) async {
     state = state.copyWith(coach: coach);
     await _prefs.setString(_kCoach, coach.name);
+    _pushToAccount();
+  }
+
+  /// When signed in, the online profile follows this phone's choices.
+  /// Offline changes stay on the phone and go up with the next change or sign-in.
+  void _pushToAccount() {
+    final service = ref.read(accountServiceProvider);
+    if (service.current == null) return;
+    unawaited(service
+        .saveProfile(language: state.language.code, coachStyle: state.coach.name)
+        .catchError((Object _) {}));
+  }
+
+  /// Right after signing in. A phone that was already in use (Try muna) keeps
+  /// its choices and saves them to the account. A fresh phone signing in to an
+  /// account that has been used takes the account's choices instead.
+  Future<void> adoptAccount() async {
+    final service = ref.read(accountServiceProvider);
+    if (!state.onboarded) {
+      final remote = await service.loadProfile();
+      if (remote != null && remote.version > 1) {
+        state = state.copyWith(
+          language: AppLanguage.fromCode(remote.language),
+          coach: CoachStyle.fromName(remote.coachStyle),
+        );
+        await _prefs.setString(_kLanguage, state.language.code);
+        await _prefs.setString(_kCoach, state.coach.name);
+        await finishOnboarding();
+        return;
+      }
+      await finishOnboarding();
+    }
+    await service.saveProfile(language: state.language.code, coachStyle: state.coach.name);
   }
 
   Future<void> finishOnboarding() async {
@@ -96,6 +134,14 @@ class SettingsController extends Notifier<AppSettings> {
 
   /// "Start over": deletes everything this app saved on the phone.
   Future<void> startOver() async {
+    final service = ref.read(accountServiceProvider);
+    if (service.current != null) {
+      try {
+        await service.signOut();
+      } on SignInError {
+        // Offline: the phone still forgets everything below.
+      }
+    }
     await _prefs.clear();
     state = const AppSettings();
   }
