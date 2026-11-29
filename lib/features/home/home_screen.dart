@@ -72,7 +72,10 @@ class _EmptyWallet extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodyMedium!.copyWith(fontWeight: FontWeight.w600, color: BC.ink2))),
               const SizedBox(width: 8),
-              Flexible(child: Text(hint, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.right, style: t.bodySmall)),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 150),
+                child: Text(hint, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.right, style: t.bodySmall),
+              ),
             ]),
           ),
         );
