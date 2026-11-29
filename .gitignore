@@ -1,17 +1,28 @@
 # Flutter / Dart
 .dart_tool/
 .packages
+.pub-cache/
+.pub/
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
-**/Pods/
-**/.symlinks/
-*.iml
+pubspec_overrides.yaml
+lib/l10n/gen/
+coverage/
+
+# IDE and OS
 .idea/
 .vscode/*
 !.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+
 # Secrets: never commit these
 .env
-*.env
-**/secrets.dart
+.env.*
+*.keystore
+*.jks
+key.properties
 supabase/.temp/
+supabase/.branches/

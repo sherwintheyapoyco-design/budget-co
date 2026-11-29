@@ -1,0 +1,11 @@
+# Every word the user sees lives in lib/l10n:
+#   app_en.arb     English (the template)
+#   app_fil.arb    Filipino
+#   app_en_PH.arb  Taglish (its own file, written the way people talk; Sherwin reviews every line)
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+synthetic-package: false
+output-dir: lib/l10n/gen
+nullable-getter: false

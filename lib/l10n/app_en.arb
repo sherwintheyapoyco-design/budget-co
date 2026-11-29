@@ -1,0 +1,257 @@
+{
+  "@@locale": "en",
+  "appName": "Budget Co.",
+  "@appName": {
+    "description": "The app name. Never translated."
+  },
+  "tagline": "Budget Ko. Pera Ko. Diskarte Ko.",
+  "@tagline": {
+    "description": "The tagline. Never translated."
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Bottom tab: Home"
+  },
+  "tabTransactions": "Transactions",
+  "@tabTransactions": {
+    "description": "Bottom tab: the list of money movements"
+  },
+  "tabBudget": "Budget",
+  "@tabBudget": {
+    "description": "Bottom tab: budgets and savings goals"
+  },
+  "tabAbono": "Abono",
+  "@tabAbono": {
+    "description": "Bottom tab: Abono Buddy, shared expenses with friends"
+  },
+  "tabMe": "Me",
+  "@tabMe": {
+    "description": "Bottom tab: profile, Journey and settings"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Button: go to the next step"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Button: go to the previous step"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button: close without doing anything"
+  },
+  "welcomeTitle": "Welcome to Budget Co.",
+  "@welcomeTitle": {
+    "description": "First screen title"
+  },
+  "welcomeBody": "Your money, your plan. Everything stays on this phone unless you choose to save it to an account.",
+  "@welcomeBody": {
+    "description": "First screen text"
+  },
+  "languageTitle": "Choose your language",
+  "@languageTitle": {
+    "description": "Heading above the language choices"
+  },
+  "languageHint": "You can change this anytime in Me.",
+  "@languageHint": {
+    "description": "Note under the language choices"
+  },
+  "coachTitle": "How should your Money Coach talk to you?",
+  "@coachTitle": {
+    "description": "Heading above the coach style choices"
+  },
+  "coachHint": "The numbers are the same in every style. Only the way it talks changes.",
+  "@coachHint": {
+    "description": "Note under the coach style choices"
+  },
+  "coachBarkada": "Barkada",
+  "@coachBarkada": {
+    "description": "Coach style name: talks like a close friend"
+  },
+  "coachBarkadaDesc": "Like a friend who's good with money. Casual, and a little makulit.",
+  "@coachBarkadaDesc": {
+    "description": "Coach style description"
+  },
+  "coachFriendly": "Friendly",
+  "@coachFriendly": {
+    "description": "Coach style name: warm and encouraging"
+  },
+  "coachFriendlyDesc": "Warm and encouraging, and straight to the point.",
+  "@coachFriendlyDesc": {
+    "description": "Coach style description"
+  },
+  "coachSerious": "Serious",
+  "@coachSerious": {
+    "description": "Coach style name: only facts"
+  },
+  "coachSeriousDesc": "Just the numbers and what to do next.",
+  "@coachSeriousDesc": {
+    "description": "Coach style description"
+  },
+  "startTitle": "Start your budget",
+  "@startTitle": {
+    "description": "Last onboarding step title"
+  },
+  "startBody": "Try it right away. No sign-up needed: everything stays on this phone.",
+  "@startBody": {
+    "description": "Last onboarding step text"
+  },
+  "tryMuna": "Try muna",
+  "@tryMuna": {
+    "description": "Button: start using the app without an account. Same in every language."
+  },
+  "tryMunaNote": "Saving to an account, so you keep your data when you change phones, comes in a later update.",
+  "@tryMunaNote": {
+    "description": "Note under the Try muna button"
+  },
+  "privacyPromise": "Budget Co. never asks for bank passwords, card numbers or PINs.",
+  "@privacyPromise": {
+    "description": "Privacy promise shown in onboarding and Me"
+  },
+  "safeToSpend": "Safe to Spend",
+  "@safeToSpend": {
+    "description": "Name of the main number: what you can spend until payday"
+  },
+  "untilPayday": "until payday",
+  "@untilPayday": {
+    "description": "Follows \"Safe to Spend\""
+  },
+  "safeToSpendEmpty": "Add your sweldo schedule and where your money is, and this shows how much you can spend each day until payday.",
+  "@safeToSpendEmpty": {
+    "description": "Home card text before any money is added"
+  },
+  "available": "Available",
+  "@available": {
+    "description": "Money free to use"
+  },
+  "reserved": "Reserved",
+  "@reserved": {
+    "description": "Money set aside for bills"
+  },
+  "savings": "Savings",
+  "@savings": {
+    "description": "Money in savings"
+  },
+  "previewBanner": "Early build: adding money and budgets comes in the next updates.",
+  "@previewBanner": {
+    "description": "Banner on Home while the app is still being built"
+  },
+  "moneyCoach": "Money Coach",
+  "@moneyCoach": {
+    "description": "Name of the coach. Same in every language."
+  },
+  "coachStyleLabel": "Style: {style}",
+  "@coachStyleLabel": {
+    "description": "Shows the coach style in the coach sheet",
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "coachEmptyBarkada": "Hey! I don't have any numbers to look at yet. Add your money first and I'll keep you on track, promise.",
+  "@coachEmptyBarkada": {
+    "description": "Coach message before any data, Barkada style"
+  },
+  "coachEmptyFriendly": "Once you add your accounts and sweldo, I'll check your spending and tell you how you're doing.",
+  "@coachEmptyFriendly": {
+    "description": "Coach message before any data, Friendly style"
+  },
+  "coachEmptySerious": "No data yet. Add your accounts and pay schedule to start.",
+  "@coachEmptySerious": {
+    "description": "Coach message before any data, Serious style"
+  },
+  "coachNumbersNote": "Every tip will show the exact numbers it is based on.",
+  "@coachNumbersNote": {
+    "description": "Note at the bottom of the coach sheet"
+  },
+  "txEmptyTitle": "No transactions yet",
+  "@txEmptyTitle": {
+    "description": "Transactions tab, empty"
+  },
+  "txEmptyBody": "Expenses, income, transfers, card payments, utang and pautang will show here.",
+  "@txEmptyBody": {
+    "description": "Transactions tab, empty"
+  },
+  "budgetEmptyTitle": "No budget yet",
+  "@budgetEmptyTitle": {
+    "description": "Budget tab, empty"
+  },
+  "budgetEmptyBody": "Plan by payday, by month, or by category. You pick the style.",
+  "@budgetEmptyBody": {
+    "description": "Budget tab, empty"
+  },
+  "abonoTitle": "Abono Buddy",
+  "@abonoTitle": {
+    "description": "Name of the shared expenses feature. Same in every language."
+  },
+  "abonoBody": "Split bills with your barkada and keep track of who paid for whom. Coming in version 1.1.",
+  "@abonoBody": {
+    "description": "Abono tab before the feature is built"
+  },
+  "comingLater": "Coming later",
+  "@comingLater": {
+    "description": "Small label on features not built yet"
+  },
+  "journeyTitle": "My Journey",
+  "@journeyTitle": {
+    "description": "Me tab: levels, XP and streaks"
+  },
+  "journeyBody": "Levels, XP and streaks come after budgets are in.",
+  "@journeyBody": {
+    "description": "Me tab: Journey before it is built"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Me tab section heading"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Setting name"
+  },
+  "settingsCoach": "Money Coach style",
+  "@settingsCoach": {
+    "description": "Setting name"
+  },
+  "aboutBuild": "About this build",
+  "@aboutBuild": {
+    "description": "Me tab section heading"
+  },
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "description": "App version line",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dataOnPhone": "Your data stays on this phone.",
+  "@dataOnPhone": {
+    "description": "Me tab privacy line"
+  },
+  "resetTitle": "Start over",
+  "@resetTitle": {
+    "description": "Button and dialog title: delete all data on this phone"
+  },
+  "resetBody": "This deletes everything Budget Co. saved on this phone and takes you back to the start. It can't be undone.",
+  "@resetBody": {
+    "description": "Start over dialog text"
+  },
+  "resetConfirm": "Delete and start over",
+  "@resetConfirm": {
+    "description": "Start over dialog button"
+  },
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "description": "Onboarding progress",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}

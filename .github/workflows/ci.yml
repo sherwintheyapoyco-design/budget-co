@@ -1,0 +1,69 @@
+# Every push: test the money rules, check the code, run the app tests, build the web app.
+# Pushes to main also publish the web app to GitHub Pages (the link you add to your iPhone Home Screen).
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.29.3
+          cache: true
+
+      - name: Money rules (ledger_core)
+        working-directory: packages/ledger_core
+        run: |
+          dart pub get
+          dart analyze --fatal-warnings
+          dart test
+
+      - name: App packages and translations
+        run: |
+          flutter pub get
+          flutter gen-l10n
+
+      - name: Check the code
+        run: flutter analyze --no-fatal-infos
+
+      - name: App tests
+        run: flutter test
+
+      - name: Build the web app
+        run: flutter build web --release --base-href /budget-co/ --no-web-resources-cdn --dart-define=BUILD=${{ github.run_number }}
+
+      - name: Keep the web app for publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
