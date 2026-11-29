@@ -26,7 +26,7 @@ class AppShell extends StatelessWidget {
             child: SizedBox(
               height: 44,
               child: Row(children: [
-                const BrandMark(),
+                const LogoMark(size: 34),
                 const SizedBox(width: 10),
                 const Wordmark(),
                 const Spacer(),

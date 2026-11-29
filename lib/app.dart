@@ -14,7 +14,7 @@ class BudgetCoApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(settingsProvider.select((s) => s.language));
     return MaterialApp.router(
-      title: 'Budget Co.',
+      title: 'BudgetCo',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       locale: language.locale,

@@ -1,10 +1,10 @@
-# Budget Co.
+# BudgetCo
 
 **Budget Ko. Pera Ko. Diskarte Ko.**
 
 A personal budgeting app for Filipinos: Safe to Spend until payday, flexible budgets, ipon goals and a Money Coach that talks Barkada, Friendly or Serious, in English, Filipino or Taglish. Later: Abono Buddy for splitting bills with your barkada.
 
-Budget Co. is not a bank, wallet, lender or payment app. It never moves money and never asks for bank passwords, card numbers or PINs.
+BudgetCo is not a bank, wallet, lender or payment app. It never moves money and never asks for bank passwords, card numbers or PINs.
 
 ## Try it
 
@@ -26,4 +26,4 @@ Open **https://sherwintheyapoyco-design.github.io/budget-co/** on your iPhone in
 - `packages/ledger_core/` the money rules in plain Dart: centavos and balanced entries, with tests
 - `.github/workflows/ci.yml` tests, builds and publishes on every push
 
-Fonts: Plus Jakarta Sans (SIL Open Font License, `assets/fonts/OFL.txt`).
+Fonts: Inter and Outfit (SIL Open Font License, `assets/fonts/OFL-*.txt`).

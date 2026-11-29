@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Budget Co.",
+  "appName": "BudgetCo",
   "@appName": {
     "description": "The app name. Never translated."
   },
@@ -80,7 +80,7 @@
   "@tryMunaNote": {
     "description": "Note under the Try muna button"
   },
-  "privacyPromise": "Budget Co. never connects to your bank or e-wallet, and never asks for passwords, card numbers or PINs.",
+  "privacyPromise": "BudgetCo never connects to your bank or e-wallet, and never asks for passwords, card numbers or PINs.",
   "@privacyPromise": {
     "description": "Privacy promise shown in onboarding, Home and Me"
   },
@@ -96,7 +96,7 @@
   "@emptyHomeTitle": {
     "description": "Home title before any money is added"
   },
-  "emptyHomeBody": "Add where your money is and when your sweldo comes, and Budget Co. shows what's safe to spend each day.",
+  "emptyHomeBody": "Add where your money is and when your sweldo comes, and BudgetCo shows what's safe to spend each day.",
   "@emptyHomeBody": {
     "description": "Home text before any money is added"
   },
@@ -128,7 +128,7 @@
   "@previewBanner": {
     "description": "Banner on Home while the app is still being built"
   },
-  "howTitle": "How Budget Co. works",
+  "howTitle": "How BudgetCo works",
   "@howTitle": {
     "description": "Heading of the three steps on the empty Home"
   },
@@ -205,7 +205,7 @@
   "@abonoTitle": {
     "description": "Name of the shared expenses feature. Same in every language."
   },
-  "abonoBody": "Split bills with your barkada and see who still owes whom. You pay each other your usual way; Budget Co. never moves money. Coming in version 1.1.",
+  "abonoBody": "Split bills with your barkada and see who still owes whom. You pay each other your usual way; BudgetCo never moves money. Coming in version 1.1.",
   "@abonoBody": {
     "description": "Abono tab before the feature is built"
   },
@@ -254,7 +254,7 @@
   "@resetTitle": {
     "description": "Button and dialog title: delete all data on this phone"
   },
-  "resetBody": "This deletes everything Budget Co. saved on this phone and takes you back to the start. It can't be undone.",
+  "resetBody": "This deletes everything BudgetCo saved on this phone and takes you back to the start. It can't be undone.",
   "@resetBody": {
     "description": "Start over dialog text"
   },

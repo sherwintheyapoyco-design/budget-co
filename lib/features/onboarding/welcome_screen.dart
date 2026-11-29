@@ -25,9 +25,9 @@ class WelcomeScreen extends ConsumerWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const _WalletArt(),
-                const SizedBox(height: 22),
-                const Wordmark(size: 34),
+                const LogoMark(size: 132, onTile: false, animate: true),
+                const SizedBox(height: 14),
+                const Wordmark(size: 40),
                 const SizedBox(height: 6),
                 Text(l.tagline, style: t.titleMedium!.copyWith(color: BC.green, fontWeight: FontWeight.w600, fontSize: 16)),
                 const SizedBox(height: 8),
@@ -74,63 +74,6 @@ class WelcomeScreen extends ConsumerWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Three account cards tucked behind the stitched pocket, with the payday coin row.
-class _WalletArt extends StatelessWidget {
-  const _WalletArt();
-
-  @override
-  Widget build(BuildContext context) {
-    Widget card(Color c, {bool border = false}) => Container(
-          height: 70,
-          decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(14), border: border ? Border.all(color: BC.line) : null),
-        );
-    Widget dot({bool filled = false}) => Container(
-          width: 10,
-          height: 10,
-          margin: const EdgeInsets.only(right: 8),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: filled ? BC.mint : null,
-            border: filled ? null : Border.all(color: const Color(0xFF5D7DB4), width: 1.5),
-          ),
-        );
-    return ExcludeSemantics(
-      child: SizedBox(
-        height: 150,
-        child: Stack(children: [
-          Positioned(left: 28, right: 28, top: 0, child: card(BC.gold)),
-          Positioned(left: 14, right: 14, top: 22, child: card(BC.green)),
-          Positioned(left: 0, right: 0, top: 44, child: card(BC.card, border: true)),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 66,
-            bottom: 0,
-            child: Container(
-              padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(color: BC.navy, borderRadius: BorderRadius.circular(18)),
-              child: DashedBox(
-                color: BC.stitch,
-                radius: 12,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SizedBox(
-                  height: double.infinity,
-                  child: Row(children: [
-                    dot(filled: true),
-                    dot(),
-                    dot(),
-                    Container(width: 16, height: 16, decoration: const BoxDecoration(color: BC.gold, shape: BoxShape.circle)),
-                  ]),
-                ),
-              ),
-            ),
-          ),
-        ]),
       ),
     );
   }

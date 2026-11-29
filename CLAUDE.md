@@ -1,4 +1,4 @@
-# Budget Co. — working rules
+# BudgetCo — working rules
 
 Budget Ko. Pera Ko. Diskarte Ko. The blueprint is the Claude Doc "Budget Co. — Architecture & MVP Blueprint".
 Owner: Sherwin (not a developer; tests on an iPhone through the web link, has no Mac).
@@ -14,12 +14,13 @@ Owner: Sherwin (not a developer; tests on an iPhone through the web link, has no
 - Colours have one job each (`lib/core/theme.dart`, `BC`): navy = the wallet and trust, green = money in / available / on track / Add, gold = ipon and money set aside, red only for real warnings, always with words.
 - Wallet objects (`lib/core/pitaka.dart`): stitched pocket (holds only Safe to Spend), account cards, sobre (budget envelope), alkansya (ipon bar), gold coin (sweldo).
 - Navigation is a pill tab bar at the TOP. Nothing is pinned to the bottom of the screen (Sherwin's rule).
+- Name: BudgetCo (one word) in Outfit Bold, "Budget" navy + "Co" green (`Wordmark`). Logo: "Open Pitaka" (`LogoMark`): open wallet, green peso bill and gold coin rising, gold snap.
 - Font: Inter (merged latin + latin-ext so ₱ renders), tabular figures on every amount. No sparkle icons: the coach is a compass.
 
 ## Words
 - Every word the user sees is in `lib/l10n`: `app_en.arb` (template), `app_fil.arb` (Filipino), `app_en_PH.arb` (Taglish, its own file).
 - Claude writes Filipino and Taglish; Sherwin reviews every line before testers see it. `test/l10n_test.dart` checks all three files have the same lines.
-- "Try muna", "Money Coach", "Abono Buddy", "Budget Co." and the tagline are never translated.
+- "Try muna", "Money Coach", "Abono Buddy", "BudgetCo" and the tagline are never translated.
 
 ## Honesty and privacy
 - Never show a made-up number, and never show a feature as working before it works (use "Coming later").
