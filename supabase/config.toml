@@ -1,0 +1,12 @@
+# Local copy of the BudgetCo database, used only by GitHub Actions to test the
+# security rules (Row Level Security). The real project lives on supabase.com.
+project_id = "budget-co"
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "https://sherwintheyapoyco-design.github.io/budget-co/"
