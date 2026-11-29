@@ -51,13 +51,13 @@ class Wordmark extends StatelessWidget {
 
 /// Draws a dashed rounded border: the stitching on the pocket and the empty card slots.
 class _DashedBorder extends CustomPainter {
-  _DashedBorder({required this.color, required this.radius, this.width = 1.5, this.dash = 6, this.gap = 4});
+  _DashedBorder({required this.color, required this.radius});
 
   final Color color;
   final double radius;
-  final double width;
-  final double dash;
-  final double gap;
+  static const width = 1.5;
+  static const dash = 6.0;
+  static const gap = 4.0;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -77,8 +77,7 @@ class _DashedBorder extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DashedBorder old) =>
-      old.color != color || old.radius != radius || old.width != width || old.dash != dash || old.gap != gap;
+  bool shouldRepaint(_DashedBorder old) => old.color != color || old.radius != radius;
 }
 
 class DashedBox extends StatelessWidget {
