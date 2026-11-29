@@ -70,23 +70,19 @@ class _EmptyWallet extends StatelessWidget {
           child: SizedBox(
             height: 99,
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(name, style: t.bodyMedium!.copyWith(fontWeight: FontWeight.w600, color: BC.ink2)),
-              const Spacer(),
-              Text(hint, style: t.bodySmall),
+              Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodyMedium!.copyWith(fontWeight: FontWeight.w600, color: BC.ink2))),
+              const SizedBox(width: 8),
+              Flexible(child: Text(hint, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.right, style: t.bodySmall)),
             ]),
           ),
         );
-    return SizedBox(
-      height: 300,
-      child: Stack(children: [
+    // The pocket sets the height (it grows with longer text); the card slots peek out above it.
+    return Stack(children: [
         Positioned(left: 14, right: 14, top: 0, child: slot(l.slotBank, l.slotBankHint)),
         Positioned(left: 7, right: 7, top: 38, child: slot(l.slotEwallet, l.slotEwalletHint)),
         Positioned(left: 0, right: 0, top: 76, child: slot(l.slotCash, l.slotCashHint)),
-        Positioned(
-          left: 0,
-          right: 0,
-          top: 114,
-          bottom: 0,
+        Padding(
+          padding: const EdgeInsets.only(top: 114),
           child: Pocket(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l.safeToSpendUntilSweldo, style: t.bodyMedium!.copyWith(color: BC.onNavy, fontWeight: FontWeight.w600)),
@@ -97,8 +93,7 @@ class _EmptyWallet extends StatelessWidget {
             ]),
           ),
         ),
-      ]),
-    );
+      ]);
   }
 }
 

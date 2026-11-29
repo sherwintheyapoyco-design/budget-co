@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -60,8 +58,10 @@ class _TopTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        // At least as wide as the screen (tabs spread out); if longer words need more room,
+        // the whole bar scales down a little instead of cutting a tab off.
         final row = Container(
-          width: math.max(c.maxWidth, 340),
+          constraints: BoxConstraints(minWidth: c.maxWidth),
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(color: BC.track, borderRadius: BorderRadius.circular(99)),
           child: Row(
