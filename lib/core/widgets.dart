@@ -3,9 +3,9 @@ import 'package:ledger_core/ledger_core.dart';
 
 import 'theme.dart';
 
-/// A white panel with soft corners: the base of every card in the app.
+/// A white panel with a hairline border.
 class Panel extends StatelessWidget {
-  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(18), this.color = BC.card});
+  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.color = BC.card});
 
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -38,41 +38,43 @@ class MoneyText extends StatelessWidget {
       );
 }
 
-/// What a tab shows before it has anything in it: what will appear here, plainly.
+/// What a tab shows before it has anything in it: plainly, what will appear here.
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.title, required this.body, this.tag});
+  const EmptyState({super.key, required this.icon, required this.title, required this.body, this.tag, this.art});
 
   final IconData icon;
   final String title;
   final String body;
   final String? tag;
 
+  /// Optional small picture above the text (a sobre, a group pocket…).
+  final Widget? art;
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Panel(
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
+          if (art != null) ...[art!, const SizedBox(height: 16)],
+          Row(children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: BC.navySoft, borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, color: BC.navy, size: 20),
+            ),
+            const Spacer(),
+            if (tag != null)
               Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(color: BC.pandanSoft, borderRadius: BorderRadius.circular(BC.radiusSmall)),
-                child: Icon(icon, color: BC.pandanDeep),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(color: BC.sobre, borderRadius: BorderRadius.circular(99)),
+                child: Text(tag!, style: t.bodySmall!.copyWith(color: BC.goldInk, fontWeight: FontWeight.w700)),
               ),
-              const Spacer(),
-              if (tag != null)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(color: BC.manggaSoft, borderRadius: BorderRadius.circular(99)),
-                  child: Text(tag!, style: t.bodySmall!.copyWith(color: BC.manggaInk, fontWeight: FontWeight.w700)),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
+          ]),
+          const SizedBox(height: 14),
           Text(title, style: t.titleMedium),
           const SizedBox(height: 6),
           Text(body, style: t.bodyMedium),
@@ -82,7 +84,7 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// A screen's scrolling body with the app's side margins.
+/// A tab's scrolling body with the app's side margins.
 class TabBody extends StatelessWidget {
   const TabBody({super.key, required this.children});
 
@@ -90,7 +92,7 @@ class TabBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
         children: children,
       );
 }

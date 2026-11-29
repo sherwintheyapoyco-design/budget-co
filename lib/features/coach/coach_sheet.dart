@@ -17,27 +17,28 @@ String coachStyleDesc(AppLocalizations l, CoachStyle s) => switch (s) {
       CoachStyle.serious => l.coachSeriousDesc,
     };
 
-/// The Money Coach button in every tab's top bar.
+/// The Money Coach: a compass (diskarte), never a sparkle.
 class CoachButton extends StatelessWidget {
   const CoachButton({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: IconButton(
-        tooltip: l.moneyCoach,
-        onPressed: () => showCoachSheet(context),
-        style: IconButton.styleFrom(backgroundColor: BC.manggaSoft),
-        icon: const Icon(Icons.auto_awesome_outlined, color: BC.manggaInk, size: 20),
+    return IconButton(
+      tooltip: l.moneyCoach,
+      onPressed: () => showCoachSheet(context),
+      style: IconButton.styleFrom(
+        backgroundColor: BC.card,
+        side: const BorderSide(color: BC.line),
+        fixedSize: const Size(40, 40),
       ),
+      icon: const Icon(Icons.explore_outlined, color: BC.navy, size: 20),
     );
   }
 }
 
-/// Before there are any numbers, the coach says so plainly, in the chosen style.
-/// Its tips will come from rules in code (Coach and goals phase), never from guesses.
+/// Before there are numbers, the coach says so plainly, in the chosen style.
+/// Its tips will come from rules in code, each showing the numbers it used.
 Future<void> showCoachSheet(BuildContext context) => showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -69,8 +70,8 @@ class _CoachSheet extends ConsumerWidget {
               Container(
                 width: 40,
                 height: 40,
-                decoration: const BoxDecoration(color: BC.mangga, shape: BoxShape.circle),
-                child: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
+                decoration: const BoxDecoration(color: BC.green, shape: BoxShape.circle),
+                child: const Icon(Icons.explore_outlined, color: Colors.white, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -84,13 +85,13 @@ class _CoachSheet extends ConsumerWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                color: BC.manggaSoft,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                color: BC.greenSoft,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(4),
                   topRight: Radius.circular(BC.radius),
                   bottomLeft: Radius.circular(BC.radius),
                   bottomRight: Radius.circular(BC.radius),
-                  topLeft: Radius.circular(4),
                 ),
               ),
               child: Text(message, style: t.bodyLarge),

@@ -10,45 +10,33 @@
   },
   "tabHome": "Home",
   "@tabHome": {
-    "description": "Bottom tab: Home"
+    "description": "Top tab: Home"
   },
   "tabTransactions": "Transactions",
   "@tabTransactions": {
-    "description": "Bottom tab: the list of money movements"
+    "description": "Top tab: the list of money movements"
   },
   "tabBudget": "Budget",
   "@tabBudget": {
-    "description": "Bottom tab: budgets and savings goals"
+    "description": "Top tab: sobres (budgets) and alkansya (savings)"
   },
   "tabAbono": "Abono",
   "@tabAbono": {
-    "description": "Bottom tab: Abono Buddy, shared expenses with friends"
+    "description": "Top tab: Abono Buddy, shared expenses with friends"
   },
   "tabMe": "Me",
   "@tabMe": {
-    "description": "Bottom tab: profile, Journey and settings"
-  },
-  "next": "Next",
-  "@next": {
-    "description": "Button: go to the next step"
-  },
-  "back": "Back",
-  "@back": {
-    "description": "Button: go to the previous step"
+    "description": "Top tab: profile, Journey and settings"
   },
   "cancel": "Cancel",
   "@cancel": {
     "description": "Button: close without doing anything"
   },
-  "welcomeTitle": "Welcome to Budget Co.",
-  "@welcomeTitle": {
-    "description": "First screen title"
+  "onboardingIntro": "Your own pitaka for your sweldo: see what's safe to spend until payday.",
+  "@onboardingIntro": {
+    "description": "First screen, under the tagline"
   },
-  "welcomeBody": "Your money, your plan. Everything stays on this phone unless you choose to save it to an account.",
-  "@welcomeBody": {
-    "description": "First screen text"
-  },
-  "languageTitle": "Choose your language",
+  "languageTitle": "Language",
   "@languageTitle": {
     "description": "Heading above the language choices"
   },
@@ -56,19 +44,15 @@
   "@languageHint": {
     "description": "Note under the language choices"
   },
-  "coachTitle": "How should your Money Coach talk to you?",
+  "coachTitle": "How should your Money Coach talk?",
   "@coachTitle": {
     "description": "Heading above the coach style choices"
-  },
-  "coachHint": "The numbers are the same in every style. Only the way it talks changes.",
-  "@coachHint": {
-    "description": "Note under the coach style choices"
   },
   "coachBarkada": "Barkada",
   "@coachBarkada": {
     "description": "Coach style name: talks like a close friend"
   },
-  "coachBarkadaDesc": "Like a friend who's good with money. Casual, and a little makulit.",
+  "coachBarkadaDesc": "Like a friend who's good with money.",
   "@coachBarkadaDesc": {
     "description": "Coach style description"
   },
@@ -76,7 +60,7 @@
   "@coachFriendly": {
     "description": "Coach style name: warm and encouraging"
   },
-  "coachFriendlyDesc": "Warm and encouraging, and straight to the point.",
+  "coachFriendlyDesc": "Warm and encouraging, straight to the point.",
   "@coachFriendlyDesc": {
     "description": "Coach style description"
   },
@@ -84,57 +68,93 @@
   "@coachSerious": {
     "description": "Coach style name: only facts"
   },
-  "coachSeriousDesc": "Just the numbers and what to do next.",
+  "coachSeriousDesc": "Just the numbers and the next step.",
   "@coachSeriousDesc": {
     "description": "Coach style description"
-  },
-  "startTitle": "Start your budget",
-  "@startTitle": {
-    "description": "Last onboarding step title"
-  },
-  "startBody": "Try it right away. No sign-up needed: everything stays on this phone.",
-  "@startBody": {
-    "description": "Last onboarding step text"
   },
   "tryMuna": "Try muna",
   "@tryMuna": {
     "description": "Button: start using the app without an account. Same in every language."
   },
-  "tryMunaNote": "Saving to an account, so you keep your data when you change phones, comes in a later update.",
+  "tryMunaNote": "No sign-up needed. Saving to an account comes in a later update.",
   "@tryMunaNote": {
     "description": "Note under the Try muna button"
   },
-  "privacyPromise": "Budget Co. never asks for bank passwords, card numbers or PINs.",
+  "privacyPromise": "Budget Co. never connects to your bank or e-wallet, and never asks for passwords, card numbers or PINs.",
   "@privacyPromise": {
-    "description": "Privacy promise shown in onboarding and Me"
+    "description": "Privacy promise shown in onboarding, Home and Me"
   },
-  "safeToSpend": "Safe to Spend",
-  "@safeToSpend": {
-    "description": "Name of the main number: what you can spend until payday"
+  "safeToSpendUntilSweldo": "Safe to Spend until sweldo",
+  "@safeToSpendUntilSweldo": {
+    "description": "Label of the main number in the pocket"
   },
-  "untilPayday": "until payday",
-  "@untilPayday": {
-    "description": "Follows \"Safe to Spend\""
+  "noNumberYet": "No number yet. We never guess: it appears once you add your money and sweldo date.",
+  "@noNumberYet": {
+    "description": "In the pocket before any money is added"
   },
-  "safeToSpendEmpty": "Add your sweldo schedule and where your money is, and this shows how much you can spend each day until payday.",
-  "@safeToSpendEmpty": {
-    "description": "Home card text before any money is added"
+  "emptyHomeTitle": "Kumusta! Your pitaka is empty.",
+  "@emptyHomeTitle": {
+    "description": "Home title before any money is added"
   },
-  "available": "Available",
-  "@available": {
-    "description": "Money free to use"
+  "emptyHomeBody": "Add where your money is and when your sweldo comes, and Budget Co. shows what's safe to spend each day.",
+  "@emptyHomeBody": {
+    "description": "Home text before any money is added"
   },
-  "reserved": "Reserved",
-  "@reserved": {
-    "description": "Money set aside for bills"
+  "slotBank": "Bank",
+  "@slotBank": {
+    "description": "Empty card slot in the wallet"
   },
-  "savings": "Savings",
-  "@savings": {
-    "description": "Money in savings"
+  "slotBankHint": "BPI, BDO…",
+  "@slotBankHint": {
+    "description": "Examples for the bank slot"
   },
-  "previewBanner": "Early build: adding money and budgets comes in the next updates.",
+  "slotEwallet": "E-wallet",
+  "@slotEwallet": {
+    "description": "Empty card slot in the wallet"
+  },
+  "slotEwalletHint": "GCash, Maya…",
+  "@slotEwalletHint": {
+    "description": "Examples for the e-wallet slot"
+  },
+  "slotCash": "Cash on hand",
+  "@slotCash": {
+    "description": "Empty card slot in the wallet"
+  },
+  "slotCashHint": "Pitaka, alkansya",
+  "@slotCashHint": {
+    "description": "Examples for the cash slot"
+  },
+  "previewBanner": "Early build: adding your money comes in the next update.",
   "@previewBanner": {
     "description": "Banner on Home while the app is still being built"
+  },
+  "howTitle": "How Budget Co. works",
+  "@howTitle": {
+    "description": "Heading of the three steps on the empty Home"
+  },
+  "howStep1Title": "Fill your pitaka.",
+  "@howStep1Title": {
+    "description": "Step 1 title"
+  },
+  "howStep1": "Add your GCash, bank and cash, with today's balance.",
+  "@howStep1": {
+    "description": "Step 1 text"
+  },
+  "howStep2Title": "Tell us your sweldo.",
+  "@howStep2Title": {
+    "description": "Step 2 title"
+  },
+  "howStep2": "When it comes, and your bills before it.",
+  "@howStep2": {
+    "description": "Step 2 text"
+  },
+  "howStep3Title": "Spend with a plan.",
+  "@howStep3Title": {
+    "description": "Step 3 title"
+  },
+  "howStep3": "See what's safe per day, fill your sobres, grow your alkansya.",
+  "@howStep3": {
+    "description": "Step 3 text"
   },
   "moneyCoach": "Money Coach",
   "@moneyCoach": {
@@ -149,15 +169,15 @@
       }
     }
   },
-  "coachEmptyBarkada": "Hey! I don't have any numbers to look at yet. Add your money first and I'll keep you on track, promise.",
+  "coachEmptyBarkada": "Hey! Your pitaka is still empty. Add your money first and I'll keep you on track, promise.",
   "@coachEmptyBarkada": {
     "description": "Coach message before any data, Barkada style"
   },
-  "coachEmptyFriendly": "Once you add your accounts and sweldo, I'll check your spending and tell you how you're doing.",
+  "coachEmptyFriendly": "Once you add your cards and sweldo, I'll check your sobres and tell you how you're doing.",
   "@coachEmptyFriendly": {
     "description": "Coach message before any data, Friendly style"
   },
-  "coachEmptySerious": "No data yet. Add your accounts and pay schedule to start.",
+  "coachEmptySerious": "No data yet. Add your accounts and sweldo schedule to start.",
   "@coachEmptySerious": {
     "description": "Coach message before any data, Serious style"
   },
@@ -169,15 +189,15 @@
   "@txEmptyTitle": {
     "description": "Transactions tab, empty"
   },
-  "txEmptyBody": "Expenses, income, transfers, card payments, utang and pautang will show here.",
+  "txEmptyBody": "Expenses, income, transfers between your cards, utang and pautang will show here, with a month view of where your money went.",
   "@txEmptyBody": {
     "description": "Transactions tab, empty"
   },
-  "budgetEmptyTitle": "No budget yet",
+  "budgetEmptyTitle": "No sobres yet",
   "@budgetEmptyTitle": {
     "description": "Budget tab, empty"
   },
-  "budgetEmptyBody": "Plan by payday, by month, or by category. You pick the style.",
+  "budgetEmptyBody": "A sobre is an envelope of money for one thing: Pagkain, Pamasahe, Bills. You'll fill them once your sweldo is set up.",
   "@budgetEmptyBody": {
     "description": "Budget tab, empty"
   },
@@ -185,7 +205,7 @@
   "@abonoTitle": {
     "description": "Name of the shared expenses feature. Same in every language."
   },
-  "abonoBody": "Split bills with your barkada and keep track of who paid for whom. Coming in version 1.1.",
+  "abonoBody": "Split bills with your barkada and see who still owes whom. You pay each other your usual way; Budget Co. never moves money. Coming in version 1.1.",
   "@abonoBody": {
     "description": "Abono tab before the feature is built"
   },
@@ -197,7 +217,7 @@
   "@journeyTitle": {
     "description": "Me tab: levels, XP and streaks"
   },
-  "journeyBody": "Levels, XP and streaks come after budgets are in.",
+  "journeyBody": "Levels, streaks and milestones come after sobres are in.",
   "@journeyBody": {
     "description": "Me tab: Journey before it is built"
   },
@@ -226,7 +246,7 @@
       }
     }
   },
-  "dataOnPhone": "Your data stays on this phone.",
+  "dataOnPhone": "Your pitaka stays on this phone.",
   "@dataOnPhone": {
     "description": "Me tab privacy line"
   },
@@ -241,17 +261,5 @@
   "resetConfirm": "Delete and start over",
   "@resetConfirm": {
     "description": "Start over dialog button"
-  },
-  "stepOf": "Step {step} of {total}",
-  "@stepOf": {
-    "description": "Onboarding progress",
-    "placeholders": {
-      "step": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
   }
 }

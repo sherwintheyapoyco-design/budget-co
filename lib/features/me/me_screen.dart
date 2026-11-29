@@ -21,9 +21,8 @@ class MeScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final c = ref.read(settingsProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabMe), actions: const [CoachButton()]),
       body: TabBody(children: [
-        EmptyState(icon: Icons.emoji_events_outlined, title: l.journeyTitle, body: l.journeyBody, tag: l.comingLater),
+        EmptyState(icon: Icons.workspace_premium_outlined, title: l.journeyTitle, body: l.journeyBody, tag: l.comingLater),
         const SizedBox(height: 20),
         _Heading(l.settingsTitle),
         Panel(
@@ -57,9 +56,10 @@ class MeScreen extends ConsumerWidget {
             Text(l.privacyPromise, style: t.bodyMedium),
             const SizedBox(height: 16),
             OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(side: const BorderSide(color: BC.line)),
               onPressed: () => _confirmStartOver(context, ref),
-              icon: const Icon(Icons.restart_alt_rounded, color: BC.sili),
-              label: Text(l.resetTitle, style: const TextStyle(color: BC.sili)),
+              icon: const Icon(Icons.restart_alt_rounded, color: BC.redInk),
+              label: Text(l.resetTitle, style: const TextStyle(color: BC.redInk)),
             ),
           ]),
         ),
@@ -80,7 +80,7 @@ class MeScreen extends ConsumerWidget {
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.cancel)),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: BC.sili),
+            style: TextButton.styleFrom(foregroundColor: BC.redInk),
             child: Text(l.resetConfirm),
           ),
         ],
@@ -126,13 +126,14 @@ class _Choice<T> extends StatelessWidget {
               label: Text(name(o)),
               selected: o == value,
               onSelected: (_) => onChanged(o),
-              selectedColor: BC.pandanSoft,
+              selectedColor: BC.navy,
               showCheckmark: false,
               labelStyle: TextStyle(
                 fontWeight: o == value ? FontWeight.w700 : FontWeight.w500,
-                color: o == value ? BC.pandanDeep : BC.ink2,
+                color: o == value ? Colors.white : BC.ink2,
               ),
-              side: BorderSide(color: o == value ? BC.pandan : BC.line),
+              backgroundColor: BC.card,
+              side: BorderSide(color: o == value ? BC.navy : BC.line),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(99)),
             ),
         ]),

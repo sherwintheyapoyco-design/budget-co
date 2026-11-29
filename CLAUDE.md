@@ -9,6 +9,13 @@ Owner: Sherwin (not a developer; tests on an iPhone through the web link, has no
 - Screens never do money maths; they call `ledger_core`. Every rule there gets a unit test.
 - Amounts stay within ±₱999,999,999,999.99 so they are exact on the web.
 
+## Look: "Pitaka"
+- Design canvas: Claude Design artifact "Budget Co. — App Design" (https://claude.ai/artifact/7xk9QKacNREMQSbD5nNhx6). Build screens from it.
+- Colours have one job each (`lib/core/theme.dart`, `BC`): navy = the wallet and trust, green = money in / available / on track / Add, gold = ipon and money set aside, red only for real warnings, always with words.
+- Wallet objects (`lib/core/pitaka.dart`): stitched pocket (holds only Safe to Spend), account cards, sobre (budget envelope), alkansya (ipon bar), gold coin (sweldo).
+- Navigation is a pill tab bar at the TOP. Nothing is pinned to the bottom of the screen (Sherwin's rule).
+- Font: Inter (merged latin + latin-ext so ₱ renders), tabular figures on every amount. No sparkle icons: the coach is a compass.
+
 ## Words
 - Every word the user sees is in `lib/l10n`: `app_en.arb` (template), `app_fil.arb` (Filipino), `app_en_PH.arb` (Taglish, its own file).
 - Claude writes Filipino and Taglish; Sherwin reviews every line before testers see it. `test/l10n_test.dart` checks all three files have the same lines.

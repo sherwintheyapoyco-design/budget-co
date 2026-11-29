@@ -18,86 +18,84 @@ Future<SharedPreferences> _startApp(WidgetTester tester, [Map<String, Object> sa
   return prefs;
 }
 
+Future<void> _tap(WidgetTester tester, Finder f) async {
+  await tester.ensureVisible(f);
+  await tester.pumpAndSettle();
+  await tester.tap(f);
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  testWidgets('first run: Filipino, Barkada coach, Try muna, then the five tabs', (tester) async {
+  testWidgets('first run on one screen: Filipino, Barkada coach, Try muna, then the five top tabs', (tester) async {
     final prefs = await _startApp(tester);
-    expect(find.text('Welcome to Budget Co.'), findsOneWidget);
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('Budget Ko. Pera Ko. Diskarte Ko.'), findsOneWidget);
 
-    await tester.tap(find.text('Filipino'));
-    await tester.pumpAndSettle();
-    expect(find.text('Maligayang pagdating sa Budget Co.'), findsOneWidget);
-
-    await tester.tap(find.text('Susunod'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Filipino'));
+    expect(find.text('Wika'), findsOneWidget);
     expect(find.text('Paano ka kakausapin ng iyong Money Coach?'), findsOneWidget);
-    await tester.tap(find.text('Barkada'));
-    await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Susunod'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Try muna'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Barkada'));
+    await _tap(tester, find.text('Try muna'));
 
     for (final tab in ['Tahanan', 'Transaksyon', 'Badyet', 'Abono', 'Ako']) {
-      expect(find.text(tab), findsWidgets, reason: tab);
+      expect(find.text(tab), findsOneWidget, reason: tab);
     }
-    expect(find.textContaining('Puwedeng Gastusin'), findsOneWidget);
+    expect(find.text('Kumusta! Wala pang laman ang pitaka mo.'), findsOneWidget);
+    expect(find.text('Puwedeng gastusin hanggang sweldo'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing, reason: 'nothing pinned to the bottom');
     expect(prefs.getBool('settings.onboarded'), isTrue);
     expect(prefs.getString('settings.language'), 'fil');
     expect(prefs.getString('settings.coach'), 'barkada');
   });
 
-  testWidgets('settings are kept: the app opens on Home in Taglish', (tester) async {
+  testWidgets('settings are kept: the app opens on the empty pitaka in Taglish, with no made-up numbers', (tester) async {
     await _startApp(tester, {'settings.onboarded': true, 'settings.language': 'taglish'});
-    expect(find.text('Welcome sa Budget Co.!'), findsNothing);
-    expect(find.textContaining('Safe to Spend'), findsOneWidget);
-    expect(find.text('Ipon'), findsOneWidget);
-    expect(find.text('₱0.00'), findsNWidgets(3));
+    expect(find.text('Language'), findsNothing);
+    expect(find.text('Safe to Spend hanggang sweldo'), findsOneWidget);
+    expect(find.text('₱ —'), findsOneWidget);
+    for (final slot in ['Bank', 'E-wallet', 'Cash on hand']) {
+      expect(find.text(slot), findsOneWidget, reason: slot);
+    }
+    expect(find.textContaining(RegExp(r'₱\d')), findsNothing);
   });
 
   testWidgets('the coach talks in the chosen style', (tester) async {
     await _startApp(tester, {'settings.onboarded': true, 'settings.coach': 'serious'});
     await tester.tap(find.byTooltip('Money Coach'));
     await tester.pumpAndSettle();
-    expect(find.text('No data yet. Add your accounts and pay schedule to start.'), findsOneWidget);
+    expect(find.text('No data yet. Add your accounts and sweldo schedule to start.'), findsOneWidget);
   });
 
   testWidgets('Me: switch language and coach style, then start over', (tester) async {
     final prefs = await _startApp(tester, {'settings.onboarded': true});
-    await tester.tap(find.text('Me'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Me'));
 
-    await tester.tap(find.text('Taglish'));
-    await tester.pumpAndSettle();
-    expect(find.text('Ako'), findsWidgets);
+    await _tap(tester, find.text('Taglish'));
+    expect(find.text('Ako'), findsOneWidget);
     expect(prefs.getString('settings.language'), 'taglish');
 
-    await tester.tap(find.text('Seryoso'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Seryoso'));
     expect(prefs.getString('settings.coach'), 'serious');
 
-    await tester.ensureVisible(find.text('Start over'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start over'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Burahin at start over'));
-    await tester.pumpAndSettle();
-    expect(find.text('Welcome to Budget Co.'), findsOneWidget);
+    await _tap(tester, find.text('Start over'));
+    await _tap(tester, find.text('Burahin at start over'));
+    expect(find.text('Language'), findsOneWidget);
     expect(prefs.getBool('settings.onboarded'), isNull);
   });
 
-  testWidgets('every tab opens', (tester) async {
+  testWidgets('every top tab opens', (tester) async {
     await _startApp(tester, {'settings.onboarded': true});
     for (final pair in [
       ['Transactions', 'No transactions yet'],
-      ['Budget', 'No budget yet'],
+      ['Budget', 'No sobres yet'],
       ['Abono', 'Abono Buddy'],
       ['Me', 'My Journey'],
-      ['Home', 'Safe to Spend'],
+      ['Home', 'Kumusta! Your pitaka is empty.'],
     ]) {
-      await tester.tap(find.text(pair[0]).last);
+      await tester.tap(find.text(pair[0]));
       await tester.pumpAndSettle();
-      expect(find.textContaining(pair[1]), findsWidgets, reason: pair[0]);
+      expect(find.text(pair[1]), findsOneWidget, reason: pair[0]);
     }
   });
 }
